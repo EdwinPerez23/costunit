@@ -1,0 +1,243 @@
+:where(*) 
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+:root
+{
+    --colorbg1: #E0F7F9;
+    --colorbg2: #4DB6AC;
+    --colorbg3: #00695C;
+    --colorfooter: #B2DFDB;
+    --color-texto: #0D1B1E;
+    --valor-borde: 0.15em;
+    --fuente: 1rem;
+    /* --fuente: clamp(0.9rem, 1vw, 1.1rem); Probar esta linea si despues de publicar en movil me quedó muy pequeña la letra  */
+}
+
+/* GRID TODO EL CONTENIDO */
+
+body
+{
+    width: 100vw;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    grid-template-rows: auto auto auto auto auto; /* Organización de 5 bloques verticales */
+    font-size: var(--fuente);
+    background: linear-gradient(to bottom, var(--colorbg1), var(--colorbg2), var(--colorbg3)) !important; 
+    color: var(--color-texto);
+}
+
+/* ORGANIZACIÓN BLOQUES */
+
+.header-container
+{
+    grid-column: 1 / -1;
+    grid-row: 1 / 2;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    height: 15vh;
+}
+
+.contenido
+{
+    width: 90%;
+    margin: 0 auto;
+}
+
+.producto1
+{
+    grid-column: 1 / -1;
+    grid-row: 2 / 3;
+    height: 39vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+}   
+
+.separador
+{
+    height: 2vh;
+    margin: 0 auto;
+    background: linear-gradient(to bottom, transparent 45%, var(--color-texto) 45%, var(--color-texto) 55%, transparent 55%);
+}
+
+.producto2
+{
+    grid-column: 1 / -1;
+    grid-row: 3 / 4;
+    height: 39vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.seccion-boton
+{
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 5vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-container
+{
+    background-color: var(--colorfooter);
+    grid-column: 1 / -1;
+    grid-row: 4 / 5;
+    display: flex;
+    align-items: center;
+    height: 5vh;
+    padding-left: 1rem;
+    filter: opacity(90%);
+}
+
+/* DISEÑO ELEMENTOS INDIVIDUALES */
+
+.imagen
+{
+    height: 75%;
+    width: auto;
+}
+
+h1
+{
+    text-align: center;
+    font-size: calc(var(--fuente) * 2.25);
+    letter-spacing: 0.1em;
+}
+
+h2
+{
+    text-align: center;
+    font-size: calc(var(--fuente) * 2);
+}
+
+.campo
+{
+    width: 100%;
+    height: 14%;
+    display: grid;
+    grid-template-columns: 25% 62% 13%;
+    align-items: center; 
+}
+
+.label
+{
+    font-size: calc(var(--fuente) * 1.3);
+    /* background-color: yellow; */
+}
+
+.resultado 
+{
+    align-items: center;
+    gap: 6px;
+}
+
+.campo-costo .label, .campo-costo .resultado
+{
+    font-size: calc(var(--fuente) * 1.5);
+    font-weight: bold;
+}
+
+.producto.mejor .resultado .valor 
+{
+    color: yellow;
+    display: inline;
+    padding: 0;
+    border-radius: 0;
+}
+
+.input
+{
+    text-align: center;
+    background-color: var(--colorbg1);
+    border: var(--valor-borde) var(--colorbg3) solid;
+    width: 100%;
+    height: 100%;
+    font-size: calc(var(--fuente) * 1.3);
+}
+
+.unidad
+{
+    padding-left: 0.25rem;
+}
+
+.resultado
+{
+    text-align: center;
+}
+
+.boton
+{
+    width: 40%;
+    height: 100%;
+    font-weight: bold;
+    background-color: var(--colorbg1);
+    color: var(--colorbg3);
+    border-radius: 0.5em;
+    border: var(--valor-borde) var(--colorbg3) solid;
+    transition: all 0.3s ease;
+}
+
+/* Ocultar flechas(input) en Chrome, Safari, Edge y Opera */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button 
+{
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Ocultar flechas(input) en Firefox */
+input[type=number] 
+{
+    -moz-appearance: textfield;
+}
+
+/* EFECTOS */
+
+label:hover 
+{
+    cursor: pointer;
+}
+
+.boton:hover 
+{
+    cursor: pointer;
+    color: var(--colorbg1);
+    background-color: var(--colorbg3);
+    border: var(--colorbg1) solid;
+}
+
+/* Transición botones para celulares */
+.boton:active 
+{
+    transform: scale(0.96);
+    filter: brightness(0.95);
+}
+  
+/* Efecto para saber/enfocar donde el usuario tiene el clic */
+input:focus-visible, select:focus-visible, button:focus-visible 
+{
+    outline: var(--valor-borde) solid var(--colorbg3);
+    outline-offset: calc(var(--valor-borde) / 2);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (min-width: 1200px) 
+{
+    .contenido
+    {
+        width: 80%;
+    }
+}

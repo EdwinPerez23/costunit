@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Edwin Pérez">
+    <meta name="keywords" content="Simulador, inversión, cotizador, interés, plazo, días, retención">
+    <meta name="description" content="Página para simular y personalizar tu dinero, tiempo y porcentaje en una inversión">
+    <meta name="application-name" content="Simulador inversión">
+    <meta name="generator" content="VSCode">
+    <meta http-equiv="cache-control" content="no-cache">
+    <meta name="robots" content="index, Follow">
+    <meta name="theme-color" content="#e44f25">
+    <title>CostUnit | Edwin Pérez</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header-container">
+        <img src="img/Logo EP.png" class="imagen" alt="Logo de Edwin Pérez">
+        <h1>COSTO POR UNIDAD</h1>
+        <img src="img/Logo EP.png" class="imagen" alt="Logo de Edwin Pérez">
+    </header>
+    
+    <main class="contenido">
+        <section class="producto producto1">
+
+            <h2>Producto 1</h2>
+
+            <div class="campo campo-precio">
+                <label for="precio-1" class="label">Precio:</label>
+                <input id="precio-1" class="input input-precio" type="number" >
+            </div>
+            <div class="campo campo-contenido">
+                <label for="contenido-1" class="label">Contenido:</label>
+                <input id="contenido-1" class="input input-contenido" type="number">
+                <span class="unidad">ml/g/oz</span>
+            </div>
+            <div class="campo campo-costo">
+                <label class="label">Costo/u:</label>
+                <span class="resultado">
+                    <span class="valor">$ 0.00</span>
+                </span>
+            </div>
+            <section class="seccion-boton">
+                <button class="boton boton-limpiar" type="button">LIMPIAR</button>
+            </section>
+        </section>
+
+        <div class="separador"></div>
+
+        <section class="producto producto2">
+
+            <h2>Producto 2</h2>
+            
+            <div class="campo campo-precio">
+                <label for="precio-2" class="label">Precio:</label>
+                <input id="precio-2" class="input input-precio" type="number" >
+            </div>
+            <div class="campo campo-contenido">
+                <label for="contenido-2" class="label">Contenido:</label>
+                <input id="contenido-2" class="input input-contenido" type="number">
+                <span class="unidad">ml/g/oz</span>
+            </div>
+            <div class="campo campo-costo">
+                <label class="label">Costo/u:</label>
+                <span class="resultado">
+                    <span class="valor">$ 0.00</span>
+                </span>
+            </div>
+            <section class="seccion-boton">
+                <button class="boton boton-limpiar" type="button">LIMPIAR</button>
+            </section>
+        </section>
+    </main>
+
+    <footer class="footer-container">
+        <div>Realizado por Edwin Pérez</div>
+    </footer>
+
+    <script src="js/validaciones.js"></script>
+    <script src="js/calculos.js"></script>
+</body>
+</html>
